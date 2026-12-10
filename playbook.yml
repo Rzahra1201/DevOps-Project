@@ -1,0 +1,6 @@
+---
+- name: Deploy and configure Nginx web server
+  hosts: webservers
+  become: true
+  roles:
+    - nginx
