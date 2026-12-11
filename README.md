@@ -1,92 +1,135 @@
-Irancell DevOps Project
+ Irancell DevOps Project
 
- 1. Project Introduction
-This project is an automation task for deploying a web server using Ansible and Nginx on Ubuntu Linux.
+ 1. Project Overview
 
-The project automatically configures Nginx and deploys a custom HTML welcome page.
+This project automates the installation and configuration of an Nginx web server on Ubuntu using Ansible.
 
- 2. Scenario Objective
-The main objectives of this project are:
+The deployment includes installing Nginx, configuring the HTTP port, and deploying a custom HTML welcome page using Jinja2 templates.
+
+ 2. Project Objectives
 
 - Automate server configuration using Ansible.
-- Install and configure Nginx.
-- Change the default HTTP port to 80
-- Deploy a custom HTML welcome page.
-- Verify the web server functionality.
+- Install and enable Nginx.
+- Configure the HTTP listening port (default: 80).
+- Deploy a custom `index.html` welcome page.
+- Use Ansible roles and Jinja2 templates.
+- Validate Nginx configuration before reloading the service.
+- Ensure idempotent execution.
 
- 3. Tools and Technologies
+ 3. Technologies
 
-- **Ubuntu:** Linux operating system used for the servers.
-- **Ansible:** Automation and configuration management tool.
-- **Nginx:** Web server used to serve the website.
-- **SSH:** Secure connection between the source and destination servers.
-- **HTML:** Used to create the welcome page.
+- Ubuntu Linux
+- Ansible
+- Nginx
+- SSH
+- YAML
+- Jinja2
+- HTML
 
- 4. Project Execution Steps
+ 4. Project Structure
 
-Step 1: Check Ansible Connectivity
+The project uses the following Ansible structure:
+
+```text
+project/
+├── inventory.ini
+├── playbook.yml
+├── README.md
+└── roles/
+    └── nginx/
+        ├── tasks/
+        │   └── main.yml
+        ├── handlers/
+        │   └── main.yml
+        └── templates/
+            ├── nginx.conf.j2
+            └── index.html.j2
+```
+
+ 5. Deployment Steps
+
+ Step 1: Check Ansible Connectivity
 
 ```bash
 ansible all -i inventory.ini -m ping
 ```
 
- Step 2: Check Playbook Syntax
+ Step 2: Validate Playbook Syntax
 
 ```bash
 ansible-playbook -i inventory.ini playbook.yml --syntax-check
 ```
 
- Step 3: Run Playbook in Check Mode
+ Step 3: Run in Check Mode
 
 ```bash
 ansible-playbook -i inventory.ini playbook.yml --check
 ```
 
- Step 4: Execute Playbook
+ Step 4: Execute the Playbook
 
 ```bash
 ansible-playbook -i inventory.ini playbook.yml
 ```
 
- 5. Port 80 Verification
+ 6. Verification
 
-Check whether Nginx is listening on port 80:
+Check Nginx configuration:
 
 ```bash
-sudo ss -tlnp | grep 80
+sudo nginx -t
 ```
 
-Check Nginx service status:
+Check Nginx service:
 
 ```bash
 sudo systemctl status nginx
 ```
 
-Test the website locally:
+Check listening port:
 
 ```bash
-curl http:/192.168.19.130:80
+sudo ss -tlnp | grep ':80'
 ```
- 6. Final Result
 
-Nginx is configured to listen on port 80.
+Test the website:
 
-The custom welcome page is successfully deployed.
+```bash
+curl -i http://192.168.19.130
+```
 
-The website can be accessed through a web browser using:
+You can also open the following address in a browser:
 
 ```text
-http://SERVER-IP:80
+http://192.168.19.130
 ```
 
- Welcome Message
+ 7. Expected Result
+
+The web server should respond successfully on port 80 and display:
 
 **Welcome to Irancell DevOps Assignment!**
 
-Deployed automatically via Ansible on port 80.
+Deployed automatically via Ansible.
 
- 7. Conclusion
+ 8. Ansible Features
 
-This project demonstrates basic DevOps automation using Ansible, Ubuntu, SSH, and Nginx.
+- Reusable role-based configuration.
+- Jinja2 templates for Nginx and HTML files.
+- Handlers to reload Nginx when configuration changes.
+- Configuration validation before reloading.
+- Ansible modules instead of unnecessary shell commands.
+- Idempotent deployment.
 
-It provides an automated deployment process and verifies the successful operation of the web server on port 80.
+ 9. Conclusion
+
+This project demonstrates automated web server deployment using Ansible, Ubuntu, and Nginx.
+
+It provides a repeatable configuration process and verifies the successful deployment of a custom website over HTTP.
+
+ 10. Environment
+
+- Operating System: Ubuntu (tested version: specify your version)
+- Web Server: Nginx
+- Ansible: specify your installed version
+- HTTP Port: 80
