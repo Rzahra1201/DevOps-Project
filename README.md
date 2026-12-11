@@ -10,7 +10,7 @@ The main objectives of this project are:
 
 - Automate server configuration using Ansible.
 - Install and configure Nginx.
-- Change the default HTTP port from 80 to 8080.
+- Change the default HTTP port to 80
 - Deploy a custom HTML welcome page.
 - Verify the web server functionality.
 
@@ -48,12 +48,12 @@ ansible-playbook -i inventory.ini playbook.yml --check
 ansible-playbook -i inventory.ini playbook.yml
 ```
 
- 5. Port 8080 Verification
+ 5. Port 80 Verification
 
-Check whether Nginx is listening on port 8080:
+Check whether Nginx is listening on port 80:
 
 ```bash
-sudo ss -tlnp | grep 8080
+sudo ss -tlnp | grep 80
 ```
 
 Check Nginx service status:
@@ -65,28 +65,28 @@ sudo systemctl status nginx
 Test the website locally:
 
 ```bash
-curl http:/192.168.19.130:8080
+curl http:/192.168.19.130:80
 ```
  6. Final Result
 
-Nginx is configured to listen on port 8080.
+Nginx is configured to listen on port 80.
 
 The custom welcome page is successfully deployed.
 
 The website can be accessed through a web browser using:
 
 ```text
-http://SERVER-IP:8080
+http://SERVER-IP:80
 ```
 
  Welcome Message
 
 **Welcome to Irancell DevOps Assignment!**
 
-Deployed automatically via Ansible on port 8080.
+Deployed automatically via Ansible on port 80.
 
  7. Conclusion
 
 This project demonstrates basic DevOps automation using Ansible, Ubuntu, SSH, and Nginx.
 
-It provides an automated deployment process and verifies the successful operation of the web server on port 8080.
+It provides an automated deployment process and verifies the successful operation of the web server on port 80.
